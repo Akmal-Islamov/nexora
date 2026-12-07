@@ -34,7 +34,9 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          node --check <(sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d')
+          sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d' > script.js
+          node --check script.js
+          echo "JavaScript syntax is correct!"
 
       - name: Build completed
         run: echo "NEXORA build successful!"
